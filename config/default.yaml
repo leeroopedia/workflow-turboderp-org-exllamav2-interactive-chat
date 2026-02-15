@@ -1,0 +1,67 @@
+# Default configuration for ExLlamaV2 Interactive Chat
+#
+# This file documents the default parameter values.
+# Override any of these via command-line arguments.
+
+# Model settings
+model:
+  # model_dir: /path/to/your/model   # Required: set via -m flag
+  gpu_split: auto                     # 'auto' or comma-separated GB per GPU
+  tensor_parallel: false
+  max_seq_len: null                   # null = use model default
+  rope_scale: null
+  rope_alpha: null
+  no_flash_attn: false
+  no_xformers: false
+  no_sdpa: false
+  no_graphs: false
+  low_mem: false
+  load_q4: false
+
+# Cache settings
+cache:
+  mode: fp16                          # fp16, fp8, q4, q6, q8
+
+# Speculative decoding
+speculative:
+  draft_model_dir: null
+  no_draft_scale: false
+  draft_n_tokens: 5
+  ngram_decoding: false
+
+# Prompt format
+prompt:
+  # mode: llama3                      # Required: set via -mode flag
+  username: User
+  botname: Chatbort
+  system_prompt: null                 # null = use format default
+  no_system_prompt: false
+
+# Sampling parameters
+sampling:
+  temperature: 0.95
+  smoothing_factor: 0.0
+  dynamic_temperature: null           # e.g. "0.2,1.5,1"
+  top_k: 50
+  top_p: 0.8
+  top_a: 0.0
+  skew: 0.0
+  typical: 0.0
+  repetition_penalty: 1.01
+  frequency_penalty: 0.0
+  presence_penalty: 0.0
+  xtc_probability: 0.0
+  xtc_threshold: 0.1
+  dry_multiplier: 0.0
+  dry_allowed_length: 2
+  dry_base: 1.75
+  dry_range: 0
+
+# Chat display
+chat:
+  max_response_tokens: 1000
+  response_chunk: 250
+  no_code_formatting: false
+  multi_line_input: false
+  print_timings: false
+  amnesia: false
